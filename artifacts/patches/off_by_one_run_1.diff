@@ -1,0 +1,10 @@
+diff --git a/src/logic.py b/src/logic.py
+index 434764b..6d1fa10 100644
+--- a/src/logic.py
++++ b/src/logic.py
+@@ -1,4 +1,4 @@
+ def page_items(items, page, page_size):
+     start = page * page_size
+     end = (page + 1) * page_size
+-    return items[start:end + 1]
++    return items[start:end]

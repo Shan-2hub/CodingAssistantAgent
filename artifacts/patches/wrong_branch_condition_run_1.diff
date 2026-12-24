@@ -1,0 +1,11 @@
+diff --git a/src/logic.py b/src/logic.py
+index e953b3d..608389b 100644
+--- a/src/logic.py
++++ b/src/logic.py
+@@ -1,4 +1,4 @@
+ def member_price(price, is_member):
+     if is_member:
+-        return round(price * 0.95, 2)
+-    return round(price * 0.90, 2)
++        return round(price * 0.90, 2)
++    return round(price, 2)

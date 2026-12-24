@@ -1,0 +1,9 @@
+diff --git a/src/logic.py b/src/logic.py
+index 8b796f2..a323aad 100644
+--- a/src/logic.py
++++ b/src/logic.py
+@@ -1,2 +1,4 @@
+ def display_name(user):
++    if user is None:
++        return "Guest"
+     return user.get("name", "Guest").strip()

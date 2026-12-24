@@ -1,0 +1,68 @@
+{
+  "scenario": "missing_null_check",
+  "run": 2,
+  "status": "resolved",
+  "edits": 1,
+  "failed_hypotheses": 0,
+  "steps": 6,
+  "diff_added": 2,
+  "diff_deleted": 0,
+  "diff_size": 2,
+  "cost_usd": 0.0,
+  "diagnosis": "Observed failing pytest output for missing_null_check; inspect implementation and test expectation. Minimal patch passed pytest.",
+  "test_output": "exit=0\n..                                                                       [100%]\n2 passed in 0.02s\n",
+  "trace": [
+    {
+      "step": 1,
+      "tool": "grep_repo",
+      "timestamp": "2026-12-24T07:27:17Z",
+      "query": "def |import |return",
+      "output": "src/logic.py:1: def display_name(user):\nsrc/logic.py:2: return user.get(\"name\", \"Guest\").strip()\ntests/test_behavior.py:1: from src.logic import display_name\ntests/test_behavior.py:3: def test_none_user_uses_guest():\ntests/test_behavior.py:6: def test_name_is_trimmed():"
+    },
+    {
+      "step": 2,
+      "tool": "run_tests",
+      "timestamp": "2026-12-24T07:27:19Z",
+      "reason": "reproduce baseline failure",
+      "passed": false,
+      "output": "    def test_none_user_uses_guest():\n>       assert display_name(None) == \"Guest\"\n               ^^^^^^^^^^^^^^^^^^\n\n../../../scenarios/missing_null_check/tests/test_behavior.py:4: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nuser = None\n\n    def display_name(user):\n>       return user.get(\"name\", \"Guest\").strip()\n               ^^^^^^^^\nE       AttributeError: 'NoneType' object has no attribute 'get'\n\nsrc/logic.py:2: AttributeError\n=========================== short test summary info ============================\nFAILED tests/test_behavior.py::test_none_user_uses_guest - AttributeError: 'NoneType' object has no attribute 'get'\n1 failed, 1 passed in 0.05s\n"
+    },
+    {
+      "step": 3,
+      "tool": "read_span",
+      "timestamp": "2026-12-24T07:27:19Z",
+      "path": "src/logic.py",
+      "output": "1: def display_name(user):\n2:     return user.get(\"name\", \"Guest\").strip()"
+    },
+    {
+      "step": 4,
+      "tool": "review_patch",
+      "timestamp": "2026-12-24T07:27:19Z",
+      "hypothesis": "minimal repair for missing_null_check",
+      "review": {
+        "approved": true,
+        "files": [
+          "src/logic.py"
+        ],
+        "additions": 2,
+        "deletions": 0,
+        "reasons": []
+      }
+    },
+    {
+      "step": 5,
+      "tool": "apply_patch",
+      "timestamp": "2026-12-24T07:27:19Z",
+      "hypothesis": "minimal repair for missing_null_check",
+      "result": "patch applied"
+    },
+    {
+      "step": 6,
+      "tool": "run_tests",
+      "timestamp": "2026-12-24T07:27:20Z",
+      "reason": "verify edit",
+      "passed": true,
+      "output": "exit=0\n..                                                                       [100%]\n2 passed in 0.02s\n"
+    }
+  ]
+}
